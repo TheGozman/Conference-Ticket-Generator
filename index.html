@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Ticket Generator</title>
+    <link rel="icon" type="image/x-icon" href="Images/favicon-32x32.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="main-container"></div>
+    <header>
+        <div class="logo"></div>
+        <h2>Coding Conf</h2>
+    </header>
+    <div class="page-container">
+        <main>
+            <h1>Your Journey to Coding Conf 2025 Starts Here!</h1>
+            <p>Secure your spot at next year's biggest coding conference.</p>
+        </main>
+        <form action="next.com">
+            <section class="upload-section">
+                <div class="section-label">Upload Avatar</div>
+                <div class="upload-box">
+                    <input id="file-upload" type="file" required>
+                    <label for="file-upload" class="custom-file-upload">
+                        <!-- <div class="upload-image"></div> -->
+                        <img src="./Images/icon-upload.svg" alt="Upload Image" class="upload-image">
+                        <p class="upload-info">Drag and drop or click to upload</p>
+                        <div class="file-edit">
+                            <button class="remove">Remove image</button>
+                            <div class="change-div">
+                                <input id="file-upload" type="file">
+                                <button class="change">Change image</button>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                <div class="info-group">
+                    <span class="info-icon"></span>
+                    <div class="info">Upload your photo (JPG or PNG, max size: 500KB).</div>
+                </div>
+                <div class="error-group">
+                    <span class="error-icon"></span>
+                    <div class="error">File too large. Please upload a photo under 500KB.</div>
+                </div>
+            </section>
+            <section class="name">
+                <label for="full-name" class="item-label">Full Name</label>
+                <input type="text" id="full-name">
+            </section>
+            <section class="email">
+                <label for="new-email" class="item-label">Email Address</label>
+                <input type="email" id="new-email" placeholder="example@email.com" required>
+                <div class="error-group-two">
+                    <span class="error-icon-two"></span>
+                    <div class="error-two">Please enter a valid email address.</div>
+                </div>
+            </section>
+            <section class="git-username">
+                <label for="git-username" class="item-label">GitHub Username</label>
+                <input type="text" id="git-username" placeholder="@yourusername">
+            </section>
+
+            <button class="generate-ticket">Generate My Ticket</button>
+        </form>
+    </div>
+
+    <div class="ticket">
+
+        <h1 class="congrats">Congrats, <span class="name-detail">Bzzt Bzzt</span> Your ticket is ready.</h1>
+        <p class="email-txt">We've emailed your ticket to <span class="email-detail">bzztbzzt@email.com</span> and will
+            send updates in the run up to the event.</p>
+
+        <div class="ticket-wrapper">
+            <div class="ticket-image">
+                <div class="ticket-section-one">
+                    <div class="ticket-header">
+                        <div class="ticket-logo"></div>
+                        <div class="ticket-detail">
+                            <h2 class="ticket-title">Coding Conf</h2>
+                            <p class="ticket-text"><span class="date">Mon day, year</span> / Obd, Lag</p>
+                        </div>
+                    </div>
+                    <div class="user-details">
+                        <img src="Images/image-avatar.jpg" alt="user-avatar" class="user-image">
+                        <div class="image-label">
+                            <h3 class="image-name">Bzzt Bzzt</h3>
+                            <div class="username-block">
+                                <span class="image-icon"></span>
+                                <p class="ticket-username">username</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ticket-section-two">
+                    <h2 class="ticket-id">#01609</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

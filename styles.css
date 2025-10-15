@@ -1,0 +1,787 @@
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "Inconsolata", monospace;
+    box-sizing: border-box;
+}
+
+body {
+    background: url(Images/pattern-lines.svg) top 0 left 0 / 200%, url(Images/pattern-circle.svg) top 22rem left 120% / 30%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-mobile-tablet.svg) top 32rem left 0 / 80%, url(Images/background-mobile.png) top 60% left 100% / 200%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: hsl(0, 0%, 100%);
+}
+
+/* .page-container {
+    display: none;
+} */
+
+header {
+    text-align: center;
+    margin: 1.5rem 0 2.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 1rem;
+    background: url(Images/logo-full.svg);
+    background-size: 700%;
+    background-repeat: no-repeat;
+}
+
+main {
+    text-align: center;
+    margin: 1rem;
+}
+
+main>p {
+    margin: 1rem 0;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+p {
+    color: hsl(252, 6%, 83%);
+}
+
+form {
+    margin: 2rem 1rem;
+}
+
+section {
+    margin: 1rem 0;
+}
+
+.item-label {
+    display: inline-block;
+    color: hsl(0, 0%, 100%);
+    /* margin-bottom: 0.5rem; */
+}
+
+.upload-box {
+    border: 2px dashed #48436B;
+    border-radius: 0.5rem;
+    margin: 0.5rem 0;
+    outline-width: 20px;
+    outline-color: red;
+}
+
+input {
+    background-color: rgba(25, 23, 63, 0.5);
+    width: 100%;
+    height: 2.5rem;
+    padding: 0.5rem;
+    color: hsl(0, 0%, 100%);
+    font-size: 1rem;
+    border: 2px solid #625E81;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    margin: 0.5rem 0;
+    transition: 0.5s;
+}
+
+input[type="file"] {
+    opacity: 0;
+    width: 0.1px;
+    height: 0.1px;
+    position: absolute;
+    overflow: hidden;
+    z-index: -1;
+}
+
+input:hover {
+    background: #37344F;
+}
+
+input::placeholder {
+    color: #A7A5BA;
+}
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 50px rgba(25, 23, 63, 1) inset !important;
+    -webkit-text-fill-color: hsl(0, 0%, 100%);
+}
+
+.custom-file-upload {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: rgba(25, 23, 63, 0.5);
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.custom-file-upload:hover {
+    background: #37344F;
+}
+
+.custom-file-upload:hover .upload-image {
+    background: url(Images/icon-upload.svg), #4D4A67;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 2px solid #817D9E;
+}
+
+#file-upload:focus+.custom-file-upload {
+    background: #37344F
+}
+
+#file-upload:focus+.custom-file-upload>.upload-image {
+    background: url(Images/icon-upload.svg), #4D4A67;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 2px solid #817D9E;
+}
+
+.upload-image {
+    /* width: 1.5rem;
+    height: 1.5rem;
+    background: url(Images/icon-upload.svg) left 0 top 0 / 80%, #322E53;
+    background-repeat: no-repeat;
+    background-position: center; */
+    background-color: #322E53;
+    border: 2px solid #343257;
+    border-radius: 0.5rem;
+    padding: 0.2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 auto 1rem auto;
+}
+
+.upload-info {
+    display: block;
+    color: hsl(252, 6%, 83%);
+}
+
+.file-edit {
+    display: none;
+    justify-content: center;
+}
+
+.remove,
+.change {
+    background: #322E51;
+    color: hsl(252, 6%, 83%);
+    padding: 0.3rem 0.6rem;
+    border: none;
+    margin: 0 0.25rem;
+    border-radius: 0.3rem;
+    cursor: pointer;
+}
+
+.remove:hover,
+.change:hover {
+    text-decoration: underline;
+    background: #4D4A67;
+}
+
+.info-group {
+    display: flex;
+    align-items: center;
+}
+
+.info-icon {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    background: url(Images/icon-info.svg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+.error-group,
+.error-group-two {
+    display: none;
+    align-items: center;
+}
+
+.error-icon,
+.error-icon-two {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    background: url(Images/icon-error.svg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+.info,
+.error,
+.error-two {
+    color: #BEBCD1;
+    font-size: 0.7rem;
+    vertical-align: bottom;
+}
+
+.error,
+.error-two {
+    color: hsl(7, 71%, 60%);
+    font-size: 0.7rem;
+    vertical-align: bottom;
+}
+
+.generate-ticket {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: #F67464;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.generate-ticket:hover {
+    background-color: #E26050;
+}
+
+.ticket-wrapper {
+    /* height: 50rem; */
+    padding: 1rem;
+}
+
+.ticket {
+    display: none;
+    margin: 1rem;
+    text-align: center;
+}
+
+.name-detail {
+    background-image: linear-gradient(45deg, hsl(7, 86%, 67%), hsl(0, 0%, 100%));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.email-txt {
+    margin: 1rem 0 5rem 0;
+    line-height: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.email-detail {
+    color: hsl(7, 88%, 67%);
+}
+
+.ticket-wrapper {
+    padding: 0;
+}
+
+.ticket-image {
+    width: 100%;
+    height: 10rem;
+    background: url(Images/pattern-ticket.svg);
+    background-repeat: no-repeat;
+    background-size: 98%;
+    background-position: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.ticket-section-one {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.ticket-header {
+    display: flex;
+    box-sizing: border-box;
+    align-items: flex-start;
+    height: 50%;
+    margin-bottom: 0.5rem;
+}
+
+.ticket-logo {
+    width: 2rem;
+    height: 2rem;
+    background: url(Images/logo-mark.svg);
+    background-size: cover;
+    margin: 0.3rem 1rem 0 0;
+}
+
+.ticket-detail {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ticket-title {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+
+}
+
+.ticket-text {
+    font-size: 0.8rem;
+}
+
+.date {
+    display: inline-block;
+}
+
+.user-details {
+    display: flex;
+    text-align: start;
+    align-items: flex-end;
+    height: 50%;
+}
+
+.user-image {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    margin-right: 1rem;
+}
+
+.image-label {
+    width: 10rem;
+}
+
+.image-name {
+    margin-bottom: 0.25rem;
+    font-weight: 400;
+}
+
+.username-block {
+    display: flex;
+    align-items: center;
+}
+
+.image-username {
+    display: flex;
+    align-items: center;
+}
+
+.ticket-section-two {
+    transform: rotate(90deg);
+    padding: 0 0 1.5rem 0;
+    height: 6rem;
+}
+
+.image-icon {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    background: url(Images/icon-github.svg);
+    background-size: cover;
+    margin-right: 0.25rem;
+}
+
+.displayClass {
+    display: none;
+}
+
+@media only screen and (min-width: 400px) {
+
+    .ticket-wrapper {
+        padding: 1rem 0;
+    }
+
+    .ticket-image {
+        background-size: 99%;
+        background-position: center;
+        width: 98%;
+        height: 11.8rem;
+    }
+
+    .ticket-section-one {
+        margin-right: 3rem;
+    }
+
+    .ticket-section-two {
+        transform: rotate(90deg);
+        padding: 0 0 3rem 0;
+        height: 4rem;
+    }
+}
+
+@media only screen and (min-width: 450px) {
+    .ticket-image {
+        width: 100%;
+        height: 12.3rem;
+    }
+
+    .ticket-section-two {
+        transform: rotate(90deg);
+        padding: 0 0 1.5rem 0;
+        height: 4rem;
+    }
+}
+
+@media only screen and (min-width: 500px) {
+
+    body {
+        padding: 0 4rem;
+    }
+
+    .ticket-image {
+        height: 15rem;
+    }
+
+    .ticket-section-one {
+        justify-content: center;
+    }
+
+    .ticket-header {
+        height: 40%;
+    }
+
+    .user-details {
+        height: 40%;
+    }
+}
+
+@media only screen and (min-width: 600px) {
+    body {
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 120%, url(Images/pattern-circle.svg) top 23rem left 90% / 20%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 60.5vh left -6rem / 132%, url(Images/background-mobile.png) top 50% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    form {
+        margin: 2rem 2em;
+    }
+
+    .ticket-image {
+        width: 100%;
+        height: 14rem;
+        background: url(Images/pattern-ticket.svg);
+        background-repeat: no-repeat;
+        background-size: 100%;
+        background-position: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        margin: 0 auto;
+    }
+
+    .ticket-header {
+        padding-top: 0.5rem;
+    }
+
+    .ticket-logo {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .ticket-title {
+        font-size: 2rem;
+        font-weight: 400;
+    }
+
+    .ticket-text {
+        font-size: 0.8em;
+    }
+
+    .user-details {
+        height: 50%;
+        align-items: flex-end;
+        padding-bottom: 0.5rem;
+    }
+
+    .user-image {
+        height: 3rem;
+        width: 3rem;
+    }
+}
+
+@media only screen and (min-width: 700px) {
+    body {
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 120%, url(Images/pattern-circle.svg) top 23rem left 90% / 20%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 70vh left -6rem / 87%, url(Images/background-mobile.png) top 50% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    .ticket {
+        margin: 0 4rem;
+    }
+
+    .ticket-wrapper {
+        padding: 1rem;
+    }
+}
+
+@media only screen and (min-width: 800px) {
+    body {
+        padding: 2rem 4rem;
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 120%, url(Images/pattern-circle.svg) top 23rem left 90% / 20%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 68vh left -6rem / 87%, url(Images/background-mobile.png) top 50% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    form {
+        margin: 2rem 20%;
+    }
+
+    .ticket {
+        margin: 0 4rem;
+    }
+
+    .ticket-image {
+        height: 17rem;
+    }
+}
+
+@media only screen and (min-width: 900px) {
+
+    body {
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 120%, url(Images/pattern-circle.svg) top 23rem left 90% / 20%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 61vh left -6rem / 87%, url(Images/background-mobile.png) top 50% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    form {
+        margin: 2rem 8rem;
+    }
+
+    .ticket {
+        margin: 0 6rem;
+    }
+
+    .ticket-image {
+        height: 18rem;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+
+    body {
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 120%, url(Images/pattern-circle.svg) top 23rem left 90% / 20%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 58vh left -6rem / 87%, url(Images/background-mobile.png) top 50% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    .logo {
+        height: 2.5rem;
+        width: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    form {
+        margin: 2rem 20%;
+    }
+
+    .ticket {
+        margin: 0 6rem;
+    }
+
+    .ticket-image {
+        height: 22rem;
+    }
+}
+
+@media only screen and (min-width: 1200px) {
+    body {
+        background: url(Images/pattern-lines.svg) top 30% left 0 / 100%, url(Images/pattern-circle.svg) top 27rem left 70% / 10%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 90vh left 0 / 45%, url(Images/background-desktop.png) top 0 left 100% / 150%;
+        background-repeat: no-repeat;
+        color: hsl(0, 0%, 100%);
+    }
+
+    .logo {
+        height: 1.5rem;
+        width: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin: 0 18rem;
+    }
+
+    form {
+        margin: 2rem 30%;
+    }
+
+    input {
+        padding: 1.5rem 1rem;
+    }
+
+    .congrats {
+        font-size: 3rem;
+    }
+
+    .email-txt {
+        margin: 1rem 15rem 5rem 15rem;
+    }
+
+    .ticket-image {
+        width: 65%;
+        height: 20rem;
+        background: url(Images/pattern-ticket.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100%;
+        padding: 1.5rem;
+        margin: 0 auto;
+    }
+
+    .user-image {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 0.5rem;
+        margin-right: 1rem;
+    }
+
+    .image-label {
+        width: 15rem;
+    }
+
+    .image-name {
+        font-size: 1.5rem;
+    }
+
+    .image-icon {
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-right: 0.25rem;
+    }
+
+    .ticket-username {
+        font-size: 1.2rem;
+    }
+
+    .ticket-section-two {
+        height: 4.5rem;
+    }
+
+    .ticket-id {
+        font-size: 2rem;
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    body {
+        background: url(Images/pattern-lines.svg) top 30% left 0 / 100%, url(Images/pattern-circle.svg) top 27rem left 70% / 10%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 70vh left -6rem / 45%, url(Images/background-desktop.png) top 60% left 50% / 180%;
+        background-repeat: no-repeat;
+        color: hsl(0, 0%, 100%);
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin: 0 12rem;
+    }
+
+    form {
+        margin: 2rem 30%;
+    }
+
+    .ticket-image {
+        width: 70%;
+        height: 25rem;
+        background: url(Images/pattern-ticket.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100%;
+        padding: 2rem;
+        margin: 0 auto;
+    }
+
+    .ticket-logo {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .ticket-title {
+        font-size: 2.5rem;
+    }
+
+    .ticket-text {
+        font-size: 1rem;
+    }
+
+    .user-image {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .image-label {
+        height: 4.5rem;
+        vertical-align: middle;
+    }
+
+    .image-name {
+        font-size: 1.8rem;
+    }
+}
+
+@media only screen and (min-width: 1500px) {
+
+    body {
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 120%, url(Images/pattern-circle.svg) top 23rem left 90% / 20%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 55vh left -6rem / 60%, url(Images/background-mobile.png) top 50% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    form {
+        margin: 2rem 28rem;
+    }
+
+    .ticket {
+        margin: 0 6rem;
+    }
+
+    .ticket-image {
+        height: 23rem;
+        width: 60%;
+        padding: 1rem 2rem;
+    }
+}
+
+@media only screen and (min-width: 1800px) {
+
+    body {
+        background: url(Images/pattern-lines.svg) top 0 left 0 / 60%, url(Images/pattern-circle.svg) top 25rem left 70.5% / 10%, url(Images/pattern-squiggly-line-top.svg) top 5% left 100% / 20%, url(Images/pattern-squiggly-line-bottom-desktop.svg) top 40vh left -6rem / 60%, url(Images/background-desktop.png) top 85% left 50% / 150%;
+        background-repeat: no-repeat;
+    }
+
+    form {
+        margin: 3rem 45rem;
+    }
+
+    .ticket {
+        margin: 0 6rem;
+    }
+
+    .congrats {
+        margin: 0 30rem;
+    }
+
+    .email-txt {
+        margin: 1rem 42rem 5rem 42rem;
+    }
+
+    .ticket-wrapper {
+        margin: 0 5rem;
+    }
+
+    .ticket-image {
+        height: 23rem;
+        width: 50%;
+        padding: 1rem 2rem;
+    }
+}
